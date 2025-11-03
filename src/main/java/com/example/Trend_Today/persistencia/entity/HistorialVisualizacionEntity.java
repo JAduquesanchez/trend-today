@@ -9,20 +9,25 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "HistorialVisualizacion")
-@Setter
 @Getter
+@Setter
 @NoArgsConstructor
 public class HistorialVisualizacionEntity {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @Column(name = "id_historial")
+    private Long idHistorial;
+
+    @Column(name = "fecha_visualizacion")
+    private LocalDateTime fechaVisualizacion;
+
 
     @ManyToOne
+    @JoinColumn(name = "id_usuario", referencedColumnName = "id_usuario")
     private UsuarioEntity usuario;
 
     @ManyToOne
+    @JoinColumn(name = "id_contenido", referencedColumnName = "id_contenido")
     private ContenidoEntity contenido;
-
-    private LocalDateTime fechaVisualizacion;
 }
-

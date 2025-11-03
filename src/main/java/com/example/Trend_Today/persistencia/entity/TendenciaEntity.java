@@ -6,17 +6,24 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
-@Table(name = "tendencia")
-@Setter
+@Table(name = "Tendencia")
 @Getter
+@Setter
 @NoArgsConstructor
 public class TendenciaEntity {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-    private Double descripcion;
-    private LocalDateTime fecha;
-}
+    @Column(name = "id_tendencia")
+    private Long idTendencia;
 
+    private String nombre;
+    private LocalDateTime fecha;
+
+
+    @OneToMany(mappedBy = "tendencia")
+    private List<ContenidoEntity> contenidos;
+}

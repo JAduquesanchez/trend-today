@@ -6,21 +6,23 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "perfilUsuario")
-@Setter
+@Table(name = "PerfilUsuario")
 @Getter
+@Setter
 @NoArgsConstructor
-
 public class PerfilUsuarioEntity {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @Column(name = "id_perfil")
+    private Long idPerfil;
 
-    @OneToOne
-    private UsuarioEntity id_usuario;
-
-    private String foto;
-
+    private String nombre;
     private String descripcion;
+
+
+
+    @OneToOne(mappedBy = "perfil")
+    private UsuarioEntity usuario;
 }
 

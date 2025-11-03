@@ -5,16 +5,24 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.List;
+
 @Entity
-@Table(name = "tipoUsuario")
-@Setter
+@Table(name = "TipoUsuario")
 @Getter
+@Setter
 @NoArgsConstructor
 public class TipoUsuarioEntity {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @Column(name = "id_tipo")
+    private Long idTipo;
 
-    private String descripcion;
+    private String tipo;
+
+
+
+    @OneToMany(mappedBy = "tipoUsuario")
+    private List<UsuarioEntity> usuarios;
 }
-

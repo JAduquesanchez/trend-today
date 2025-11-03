@@ -5,23 +5,34 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-@Entity
-@Table(name = "interaccionUsuario")
-@Setter
-@Getter
-@NoArgsConstructor
+import java.time.LocalDateTime;
 
+@Entity
+@Table(name = "InteraccionUsuario")
+@Getter
+@Setter
+@NoArgsConstructor
 public class InteraccionUsuarioEntity {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @Column(name = "id_interaccion")
+    private Long idInteraccion;
+
+    private LocalDateTime fecha;
+
+    @Column(name = "tipo_interaccion")
+    private String tipoInteraccion; // Podrías usar un Enum
+
+    // --- Relaciones ---
 
     @ManyToOne
-    private UsuarioEntity id_usuario;
+    @JoinColumn(name = "id_usuario", referencedColumnName = "id_usuario")
+    private UsuarioEntity usuario;
+
 
     @ManyToOne
-    private ContenidoEntity id_contenido;
-
-    private String tipoInteraccion;
+    @JoinColumn(name = "id_perfil", referencedColumnName = "id_perfil")
+    private PerfilUsuarioEntity perfil;
 }
 

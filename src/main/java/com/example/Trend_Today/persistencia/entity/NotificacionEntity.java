@@ -8,21 +8,23 @@ import lombok.Setter;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "notificacion")
-@Setter
+@Table(name = "Notificacion")
 @Getter
+@Setter
 @NoArgsConstructor
-
 public class NotificacionEntity {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
-    @ManyToOne
-    private UsuarioEntity id_usuario;
+    @Column(name = "id_notificacion")
+    private Long idNotificacion;
 
     private String mensaje;
-
     private LocalDateTime fecha;
-}
 
+    // --- Relaciones ---
+
+    @ManyToOne
+    @JoinColumn(name = "id_usuario", referencedColumnName = "id_usuario")
+    private UsuarioEntity usuario;
+}

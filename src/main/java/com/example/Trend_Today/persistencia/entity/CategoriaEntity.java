@@ -5,15 +5,22 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.List;
+
 @Entity
-@Table(name = "categoria")
-@Setter
+@Table(name = "Categoria")
 @Getter
+@Setter
 @NoArgsConstructor
 public class CategoriaEntity {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-    private String nombre;
-}
+    @Column(name = "id_categoria")
+    private Long idCategoria;
 
+    private String nombre;
+
+    @OneToMany(mappedBy = "categoria")
+    private List<ContenidoEntity> contenidos;
+}

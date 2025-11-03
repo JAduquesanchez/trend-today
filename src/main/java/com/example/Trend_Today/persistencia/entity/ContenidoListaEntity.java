@@ -19,6 +19,5 @@ public class ContenidoListaEntity {
     private ListaReproduccionEntity id_lista;
 
     @ManyToOne
-    @JoinColumn(name = "id_contenido,,")
     private ContenidoEntity id_contenido;
 }

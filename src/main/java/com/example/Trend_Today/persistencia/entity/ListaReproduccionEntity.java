@@ -5,17 +5,33 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-@Entity
-@Table(name = "listaReproduccion")
-@Setter
-@Getter
-@NoArgsConstructor
+import java.util.Set;
 
+@Entity
+@Table(name = "ListaReproduccion")
+@Getter
+@Setter
+@NoArgsConstructor
 public class ListaReproduccionEntity {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-    @ManyToOne
-    private UsuarioEntity id_usuario;
+    @Column(name = "id_lista")
+    private Long idLista;
+
     private String nombre;
+
+    // --- Relaciones ---
+
+    @ManyToOne
+    @JoinColumn(name = "id_usuario", referencedColumnName = "id_usuario")
+    private UsuarioEntity usuario;
+
+    @ManyToMany
+    @JoinTable(
+            name = "ContenidoLista",
+            joinColumns = @JoinColumn(name = "id_lista"),
+            inverseJoinColumns = @JoinColumn(name = "id_contenido")
+    )
+    private Set<ContenidoEntity> contenidos;
 }
