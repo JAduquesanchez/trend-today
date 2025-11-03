@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @Table  (name = "Contenido")
@@ -21,5 +22,7 @@ public class ContenidoEntity {
     private String titulo;
     private String url;
     private LocalDateTime fechaPublicacion;
+    @OneToMany(mappedBy = "id_contenido")
+    private List<ContenidoListaEntity> contenido;
 
 }
